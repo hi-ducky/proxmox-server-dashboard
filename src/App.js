@@ -12,6 +12,8 @@ function App() {
 
   const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleTimeString());
 
+  const [viewMode, setViewMode] = useState('grid');
+
   const refreshStats = () => {
     // simulated random stats
     const newStats = {
@@ -49,11 +51,27 @@ function App() {
     <div className="App">
       <header className="App-header">
         <h1>Server Dashboard</h1>
+        {/* View toggle buttons */}
+        <div className="view-controls">
+          <button 
+            className={`view-button ${viewMode === 'grid' ? 'active' : ''}`}
+            onClick={() => setViewMode('grid')}
+          >
+            Grid View
+          </button>
+          <button 
+            className={`view-button ${viewMode === 'list' ? 'active' : ''}`}
+            onClick={() => setViewMode('list')}
+          >
+            List View
+          </button>
+        </div>
+
         <button className="refresh-button" onClick={refreshStats}>
           Refresh Stats
         </button>
         <p className="last-updated">Last updated: {lastUpdated}</p>
-        <div className="card-container">
+        <div className={`card-container ${viewMode === 'list' ? 'list-view' : 'grid-view'}`}>
           <ServerCard 
             title="CPU Usage" 
             value={`${stats.cpu.value}%`}
